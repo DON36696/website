@@ -28,9 +28,20 @@ export default function Hero() {
       id="accueil"
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#0A0F1E] grid-overlay"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#0A0F1E]"
+      style={{
+        backgroundImage: `linear-gradient(rgba(52,149,202,0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(52,149,202,0.03) 1px, transparent 1px)`,
+        backgroundSize: '60px 60px',
+      }}
     >
-      {/* Glow orb — follows mouse at 10% */}
+      {/* Static background glow — behind all content */}
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-[#3495CA]/15 rounded-full blur-[140px] pointer-events-none -z-10"
+        aria-hidden
+      />
+
+      {/* Reactive glow orb — follows mouse at 10% */}
       <motion.div
         style={{ x: orbX, y: orbY }}
         className="absolute top-[-100px] left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full pointer-events-none"
@@ -48,14 +59,14 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
+      <div className="relative z-10 text-center px-6 max-w-5xl mx-auto pt-20">
         {/* Badge pill */}
-        <motion.div {...fadeUp(0)} className="mb-8">
-          <span className="inline-flex items-center gap-2 border border-white/15 bg-white/5 backdrop-blur-sm rounded-full px-5 py-2 text-sm text-white/65 font-medium">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#58D7E2] animate-pulse" />
-            Partenaire de transformation digitale au Maroc
-            <span className="ml-1">🇲🇦</span>
-          </span>
+        <motion.div {...fadeUp(0)} className="mb-6">
+          <div className="inline-flex items-center gap-2 border border-[#3495CA]/40 bg-[#3495CA]/10 text-[#58D7E2] text-sm px-4 py-1.5 rounded-full">
+            <span className="w-2 h-2 rounded-full bg-[#58D7E2] animate-pulse" />
+            Partenaire BI &amp; EPM de référence au Maroc{' '}
+            <span className="text-xs bg-[#3495CA]/20 text-[#58D7E2] px-1.5 py-0.5 rounded font-bold">🇲🇦</span>
+          </div>
         </motion.div>
 
         {/* H1 */}
@@ -64,13 +75,13 @@ export default function Hero() {
             className="text-5xl sm:text-6xl md:text-[72px] font-extrabold text-white leading-[1.1] tracking-tight"
             {...fadeUp(0.15)}
           >
-            Votre finance mérite
+            Vos données méritent
           </motion.h1>
           <motion.h1
             className="text-5xl sm:text-6xl md:text-[72px] font-extrabold leading-[1.1] tracking-tight text-gradient"
             {...fadeUp(0.3)}
           >
-            mieux qu'Excel.
+            mieux qu'un tableur.
           </motion.h1>
         </div>
 
@@ -79,9 +90,8 @@ export default function Hero() {
           className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed"
           {...fadeUp(0.45)}
         >
-          Visora accompagne les équipes finance et RH du Maroc vers des outils BI, EPM et des
-          process structurés —<br className="hidden sm:block" /> de l'audit jusqu'au support
-          continu.
+          Visora accompagne les entreprises marocaines — PME et grandes structures — vers des
+          décisions plus rapides,<br className="hidden sm:block" /> plus fiables, et plus stratégiques.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -93,7 +103,7 @@ export default function Hero() {
             href="#contact"
             className="bg-[#3495CA] hover:bg-[#37A3CE] text-white rounded-full px-8 py-3.5 font-semibold text-base transition-all duration-300 shadow-lg shadow-[#3495CA]/25 hover:shadow-[#3495CA]/40 hover:-translate-y-0.5 will-change-transform"
           >
-            Demander un diagnostic gratuit
+            Démarrer avec un audit gratuit
           </a>
           <a
             href="#services"

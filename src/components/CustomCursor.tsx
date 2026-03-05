@@ -8,8 +8,8 @@ export default function CustomCursor() {
   const mouseX = useMotionValue(-100)
   const mouseY = useMotionValue(-100)
 
-  const springX = useSpring(mouseX, { damping: 28, stiffness: 600 })
-  const springY = useSpring(mouseY, { damping: 28, stiffness: 600 })
+  const springX = useSpring(mouseX, { damping: 28, stiffness: 500 })
+  const springY = useSpring(mouseY, { damping: 28, stiffness: 500 })
 
   useEffect(() => {
     // Only show on non-touch devices
@@ -50,7 +50,7 @@ export default function CustomCursor() {
     <>
       {/* Outer ring */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full pointer-events-none z-[999] border border-[#3495CA]/60"
+        className="fixed top-0 left-0 rounded-full pointer-events-none z-[9999] border border-[#3495CA]/60"
         style={{
           x: springX,
           y: springY,
@@ -67,7 +67,7 @@ export default function CustomCursor() {
       />
       {/* Inner dot */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full pointer-events-none z-[999] bg-[#3495CA]"
+        className="fixed top-0 left-0 rounded-full pointer-events-none z-[9999] bg-[#3495CA]"
         style={{
           x: mouseX,
           y: mouseY,

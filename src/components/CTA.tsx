@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 const contactLinks = [
   { icon: '📧', label: 'contact@visora.ma', href: 'mailto:contact@visora.ma' },
   { icon: '📍', label: 'Maroc', href: '#' },
-  { icon: '🔗', label: 'LinkedIn', href: 'https://linkedin.com' },
+  { icon: '💼', label: 'LinkedIn', href: 'https://linkedin.com' },
 ]
 
 export default function CTA() {
@@ -45,8 +45,8 @@ export default function CTA() {
           viewport={{ once: true }}
           transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
         >
-          Prêt à transformer votre{' '}
-          <span className="text-gradient">pilotage financier</span> ?
+          Prêt à transformer vos{' '}
+          <span className="text-gradient">données en décisions</span> ?
         </motion.h2>
 
         {/* Subtext */}
@@ -59,7 +59,7 @@ export default function CTA() {
         >
           On commence toujours par un audit gratuit de vos processus actuels.
           <br />
-          <span className="text-white/45">Aucun engagement. Juste une conversation.</span>
+          <span className="text-white/45">Aucun engagement. Juste une conversation honnête.</span>
         </motion.p>
 
         {/* Primary CTA */}
@@ -74,7 +74,7 @@ export default function CTA() {
             className="inline-flex items-center gap-3 bg-[#3495CA] hover:bg-[#37A3CE] text-white rounded-full px-10 py-4 text-base font-bold transition-all duration-300 shadow-xl shadow-[#3495CA]/25 hover:shadow-[#3495CA]/40 hover:-translate-y-1 will-change-transform"
           >
             <span className="w-2 h-2 rounded-full bg-white/60 animate-pulse" />
-            Demander mon diagnostic gratuit
+            Démarrer mon audit gratuit
           </a>
         </motion.div>
 

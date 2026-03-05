@@ -25,6 +25,8 @@ function NavLink({ href, id, label }: NavLinkProps) {
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [logoError, setLogoError] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80)
@@ -45,25 +47,26 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         {/* Logo */}
-        <a href="#accueil" className="flex items-center gap-2.5 group">
-          <img
-            src="/logo.png"
-            alt="Visora"
-            className="h-8 w-auto"
-            onError={(e) => {
-              ;(e.target as HTMLImageElement).style.display = 'none'
-            }}
-          />
-          <span className="text-white font-extrabold text-xl tracking-tight">
-            Vis<span className="text-[#3495CA]">ora</span>
-          </span>
+        <a href="#accueil" className="flex items-center">
+          {!logoError ? (
+            <img
+              src="/LOGO-VISORA.png"
+              alt="Visora"
+              className="h-8 w-auto"
+              onError={() => setLogoError(true)}
+            />
+          ) : (
+            <span className="text-white font-extrabold text-xl tracking-tight">
+              Vis<span className="text-[#3495CA]">ora</span>
+            </span>
+          )}
         </a>
 
         {/* Nav Links — desktop */}
         <div className="hidden md:flex items-center gap-8">
           <NavLink href="#accueil" id="accueil" label="Accueil" />
           <NavLink href="#services" id="services" label="Services" />
-          <NavLink href="#apropos" id="apropos" label="À propos" />
+          <NavLink href="#pourquoi-visora" id="pourquoi-visora" label="Pourquoi Visora" />
           <NavLink href="#contact" id="contact" label="Contact" />
         </div>
 
@@ -75,13 +78,11 @@ export default function Navbar() {
           Demander un diagnostic
         </a>
 
-        {/* Mobile hamburger placeholder */}
+        {/* Mobile hamburger */}
         <button
           className="md:hidden flex flex-col gap-1.5 p-2"
           aria-label="Menu"
-          onClick={() => {
-            document.getElementById('mobile-menu')?.classList.toggle('hidden')
-          }}
+          onClick={() => setMobileOpen(!mobileOpen)}
         >
           <span className="block w-5 h-0.5 bg-white/60" />
           <span className="block w-5 h-0.5 bg-white/60" />
@@ -91,20 +92,19 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
-        id="mobile-menu"
-        className="hidden md:hidden bg-[#0A0F1E]/95 backdrop-blur-md border-t border-white/10 px-6 py-4 flex flex-col gap-4"
+        className={`${mobileOpen ? 'flex' : 'hidden'} md:hidden flex-col bg-[#0A0F1E]/95 backdrop-blur-md border-t border-white/10 px-6 py-4 gap-4`}
       >
         {[
           { href: '#accueil', id: 'accueil', label: 'Accueil' },
           { href: '#services', id: 'services', label: 'Services' },
-          { href: '#apropos', id: 'apropos', label: 'À propos' },
+          { href: '#pourquoi-visora', id: 'pourquoi-visora', label: 'Pourquoi Visora' },
           { href: '#contact', id: 'contact', label: 'Contact' },
         ].map((link) => (
           <a
             key={link.id}
             href={link.href}
             className="text-white/70 hover:text-white text-sm font-medium transition-colors py-1"
-            onClick={() => document.getElementById('mobile-menu')?.classList.add('hidden')}
+            onClick={() => setMobileOpen(false)}
           >
             {link.label}
           </a>
@@ -112,6 +112,7 @@ export default function Navbar() {
         <a
           href="#contact"
           className="border border-[#3495CA] text-[#3495CA] text-center rounded-full px-5 py-2 text-sm font-semibold mt-2"
+          onClick={() => setMobileOpen(false)}
         >
           Demander un diagnostic
         </a>

@@ -1,45 +1,90 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 
 const services = [
   {
-    id: 'bi',
-    gradient: 'from-[#3495CA] to-[#58D7E2]',
-    icon: '📊',
-    title: 'Business Intelligence',
-    tagline: 'Transformez vos données en décisions.',
-    features: [
-      'Dashboards Power BI / Tableau',
-      'Reporting automatisé',
-      'KPIs métier sur mesure',
-      'Intégration multi-sources de données',
-    ],
-  },
-  {
-    id: 'epm',
-    gradient: 'from-[#37A3CE] to-[#3495CA]',
-    icon: '📈',
-    title: 'EPM & Contrôle de Gestion',
-    tagline: 'Pilotez votre performance, pas vos tableurs.',
-    features: [
-      'Budgétisation & forecasting',
-      'Consolidation financière',
-      'Analyse des écarts',
-      'Tableau de bord de pilotage',
-    ],
-  },
-  {
     id: 'formation',
-    gradient: 'from-[#58D7E2] to-[#37A3CE]',
+    gradient: 'from-[#3495CA] to-[#58D7E2]',
     icon: '🎓',
-    title: 'Formation & Consulting',
-    tagline: 'Des compétences qui restent.',
+    title: 'Formation',
+    tagline: 'De vraies compétences. Pas juste une certification.',
     features: [
       'Excel avancé & Power BI',
-      'Contrôle de gestion opérationnel',
-      'Sessions sur mesure',
-      'Certification et accompagnement',
+      'Controlling & EPM',
+      'Programmes sur mesure',
+      'Certification et suivi',
     ],
+  },
+  {
+    id: 'consulting',
+    gradient: 'from-[#37A3CE] to-[#3495CA]',
+    icon: '🧭',
+    title: 'Consulting',
+    tagline: "On travaille sur votre réalité, pas sur des templates.",
+    features: [
+      'Structuration du reporting',
+      'Pilotage de la performance',
+      'Amélioration des processus',
+      'Alignement données & stratégie',
+    ],
+  },
+  {
+    id: 'selection',
+    gradient: 'from-[#3495CA] to-[#37A3CE]',
+    icon: '🔍',
+    title: 'Sélection de solution',
+    tagline: "L'outil qui vous convient — sans biais vendor.",
+    features: [
+      'Analyse de vos besoins & budget',
+      'Comparatif indépendant des outils',
+      'Power BI · Tableau · Adaptive Planning',
+      'Recommandation sans biais vendor',
+    ],
+  },
+  {
+    id: 'implementation',
+    gradient: 'from-[#58D7E2] to-[#37A3CE]',
+    icon: '⚙️',
+    title: 'Implémentation',
+    tagline: "De l'intégration à l'autonomie de vos équipes.",
+    features: [
+      'Intégration des sources de données',
+      'Dashboards & modèles EPM',
+      'Formation des équipes incluse',
+      'Support post-déploiement',
+    ],
+  },
+]
+
+const steps = [
+  {
+    num: '01',
+    icon: '🔍',
+    title: 'Comprendre le besoin',
+    desc: 'Clarifier vos objectifs, défis et priorités de décision.',
+  },
+  {
+    num: '02',
+    icon: '🗺️',
+    title: 'Cartographier données & processus',
+    desc: 'Analyser les flux de reporting existants et identifier les gaps.',
+  },
+  {
+    num: '03',
+    icon: '💡',
+    title: 'Recommander la bonne approche',
+    desc: 'Proposer des solutions pratiques sans biais : formation, outil BI/EPM, ou amélioration de processus.',
+  },
+  {
+    num: '04',
+    icon: '⚙️',
+    title: 'Implémenter & former',
+    desc: "Déployer les solutions et construire l'autonomie de vos équipes.",
+  },
+  {
+    num: '05',
+    icon: '🛡️',
+    title: 'Supporter & optimiser',
+    desc: 'Rester disponible pour affiner dashboards, modèles et processus.',
   },
 ]
 
@@ -50,7 +95,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, delay: index * 0.12, ease: "easeOut" }}
+      transition={{ duration: 0.6, delay: index * 0.12, ease: 'easeOut' as const }}
       whileHover={{ y: -6, boxShadow: '0 24px 48px rgba(52,149,202,0.15)' }}
     >
       {/* Top gradient border */}
@@ -97,90 +142,55 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
   )
 }
 
-// Before/After placeholder visuals
-function BeforeVisual() {
+function StepCard({
+  step,
+  index,
+  isLast,
+}: {
+  step: (typeof steps)[0]
+  index: number
+  isLast: boolean
+}) {
   return (
-    <div className="w-full bg-[#111827] rounded-2xl border border-white/8 p-8">
-      <div className="flex items-center gap-2 mb-6">
-        <div className="w-3 h-3 rounded-full bg-red-500/60" />
-        <div className="w-3 h-3 rounded-full bg-amber-500/60" />
-        <div className="w-3 h-3 rounded-full bg-green-500/60" />
-        <span className="ml-2 text-white/25 text-xs font-mono">budget_final_v8.xlsx</span>
-      </div>
-      <div className="space-y-2 font-mono text-xs">
-        {[
-          { label: 'A1', val: '=SUM(B1:Z1)', color: 'text-green-400/60' },
-          { label: 'B2', val: '#REF! — Erreur de référence', color: 'text-red-400/70' },
-          { label: 'C3', val: '=VLOOKUP(A3,$F:$G,2,0)', color: 'text-blue-400/60' },
-          { label: 'D4', val: '#N/A', color: 'text-red-400/70' },
-          { label: 'E5', val: '=IF(C5>0,"OK","REVOIR")', color: 'text-yellow-400/60' },
-          { label: '...', val: '572 cellules supplémentaires', color: 'text-white/20' },
-        ].map((row) => (
-          <div key={row.label} className="flex items-center gap-4 p-2 bg-white/[0.03] rounded">
-            <span className="text-white/30 w-8">{row.label}</span>
-            <span className={row.color}>{row.val}</span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-6 p-3 bg-red-500/8 border border-red-500/20 rounded-xl text-center">
-        <span className="text-red-400/70 text-xs">3 jours de consolidation · 6 erreurs détectées</span>
-      </div>
-    </div>
-  )
-}
+    <motion.div
+      className="relative bg-[#0A0F1E] border border-white/8 rounded-2xl p-6 overflow-hidden group flex-1 min-w-[200px]"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.55, delay: index * 0.1, ease: 'easeOut' as const }}
+      whileHover={{ y: -6, boxShadow: '0 20px 40px rgba(52,149,202,0.18)' }}
+    >
+      {/* Top gradient border */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#3495CA] to-[#58D7E2] rounded-t-2xl" />
 
-function AfterVisual() {
-  return (
-    <div className="w-full bg-[#111827] rounded-2xl border border-[#3495CA]/20 p-8">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <p className="text-white font-semibold text-sm">Dashboard Financier</p>
-          <p className="text-white/35 text-xs">Actualisé · il y a 2 min</p>
+      {/* Connector arrow (all except last) */}
+      {!isLast && (
+        <div className="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 bg-[#080D1A] border border-[#3495CA]/30 rounded-full items-center justify-center">
+          <span className="text-[#3495CA] text-xs">→</span>
         </div>
-        <div className="flex items-center gap-1.5 bg-green-500/10 border border-green-500/20 rounded-full px-3 py-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-          <span className="text-green-400 text-xs font-medium">Temps réel</span>
-        </div>
+      )}
+
+      {/* Step number */}
+      <div className="text-[#3495CA]/40 text-xs font-bold tracking-widest mb-3">{step.num}</div>
+
+      {/* Icon */}
+      <div className="text-3xl mb-4 transition-transform duration-300 group-hover:scale-110">
+        {step.icon}
       </div>
-      <div className="grid grid-cols-3 gap-3 mb-5">
-        {[
-          { label: 'CA Réalisé', val: '4.2M', delta: '+12%', color: 'text-green-400' },
-          { label: 'Budget', val: '3.8M', delta: '100%', color: 'text-[#3495CA]' },
-          { label: 'Écart', val: '+400K', delta: '+10.5%', color: 'text-[#58D7E2]' },
-        ].map((kpi) => (
-          <div key={kpi.label} className="bg-white/5 rounded-xl p-3">
-            <div className={`font-bold text-lg ${kpi.color}`}>{kpi.val}</div>
-            <div className="text-white/30 text-[10px] mt-0.5">{kpi.label}</div>
-            <div className="text-green-400/70 text-[10px] mt-1">{kpi.delta}</div>
-          </div>
-        ))}
-      </div>
-      {/* Mini bar chart */}
-      <div className="space-y-2">
-        {['Jan', 'Fév', 'Mar', 'Avr'].map((month, i) => (
-          <div key={month} className="flex items-center gap-3">
-            <span className="text-white/30 text-xs w-6">{month}</span>
-            <div className="flex-1 h-2 bg-white/8 rounded-full overflow-hidden">
-              <motion.div
-                className="h-full bg-gradient-to-r from-[#3495CA] to-[#58D7E2] rounded-full"
-                initial={{ width: 0 }}
-                animate={{ width: `${[65, 72, 88, 95][i]}%` }}
-                transition={{ duration: 0.8, delay: i * 0.1 }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-5 p-3 bg-[#3495CA]/8 border border-[#3495CA]/20 rounded-xl text-center">
-        <span className="text-[#58D7E2]/80 text-xs">Consolidé automatiquement · 0 erreurs</span>
-      </div>
-    </div>
+
+      {/* Title */}
+      <h3 className="text-white font-bold text-base mb-2 leading-snug">{step.title}</h3>
+
+      {/* Desc */}
+      <p className="text-white/45 text-sm leading-relaxed">{step.desc}</p>
+
+      {/* Subtle hover glow */}
+      <div className="absolute inset-0 rounded-2xl bg-[#3495CA]/0 group-hover:bg-[#3495CA]/3 transition-colors duration-300 pointer-events-none" />
+    </motion.div>
   )
 }
 
 export default function Services() {
-  const [showAfter, setShowAfter] = useState(false)
-
   return (
     <section id="services" className="bg-[#080D1A] py-24 px-6 relative overflow-hidden">
       {/* Background grid */}
@@ -214,81 +224,67 @@ export default function Services() {
         </div>
 
         {/* Service cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
           {services.map((service, i) => (
             <ServiceCard key={service.id} service={service} index={i} />
           ))}
         </div>
 
-        {/* Before / After section */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="bg-[#111827] border border-white/8 rounded-2xl p-8 md:p-12"
-        >
-          <div className="text-center mb-8">
-            <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-2">
-              Avant Visora <span className="text-white/30">→</span> Après Visora
-            </h3>
-            <p className="text-white/40 text-sm">
-              Une transformation concrète et mesurable.
-            </p>
+        {/* Separator */}
+        <div className="relative mb-20">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           </div>
-
-          {/* Toggle */}
-          <div className="flex justify-center mb-8">
-            <div className="flex bg-white/5 border border-white/10 rounded-full p-1">
-              <button
-                onClick={() => setShowAfter(false)}
-                className={`px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
-                  !showAfter
-                    ? 'bg-red-500/20 text-red-400 border border-red-500/30'
-                    : 'text-white/40 hover:text-white/60'
-                }`}
+          <div className="relative flex justify-center">
+            <div className="bg-[#080D1A] px-8 text-center">
+              <motion.h3
+                className="text-2xl md:text-3xl font-extrabold text-white mb-2"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
               >
-                Avant
-              </button>
-              <button
-                onClick={() => setShowAfter(true)}
-                className={`px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
-                  showAfter
-                    ? 'bg-[#3495CA]/20 text-[#58D7E2] border border-[#3495CA]/30'
-                    : 'text-white/40 hover:text-white/60'
-                }`}
+                Notre méthode. Toujours{' '}
+                <span className="text-gradient">la même.</span>
+              </motion.h3>
+              <motion.p
+                className="text-white/40 text-sm"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
               >
-                Après
-              </button>
+                On commence par comprendre avant de proposer.
+              </motion.p>
             </div>
           </div>
+        </div>
 
-          {/* Cross-fade visual */}
-          <div className="max-w-2xl mx-auto">
-            <AnimatePresence mode="wait">
-              {!showAfter ? (
-                <motion.div
-                  key="before"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 20 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                >
-                  <BeforeVisual />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="after"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                >
-                  <AfterVisual />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+        {/* Step cards */}
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-0 items-stretch mb-14">
+          {steps.map((step, i) => (
+            <StepCard key={step.num} step={step} index={i} isLast={i === steps.length - 1} />
+          ))}
+        </div>
+
+        {/* Bottom reassurance */}
+        <motion.div
+          className="flex flex-wrap items-center justify-center gap-8 text-sm text-white/35"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+        >
+          {[
+            { icon: '✅', text: 'Sans engagement initial' },
+            { icon: '📍', text: 'Basé au Maroc' },
+            { icon: '🔒', text: 'Confidentialité garantie' },
+          ].map((item) => (
+            <div key={item.text} className="flex items-center gap-2">
+              <span>{item.icon}</span>
+              <span>{item.text}</span>
+            </div>
+          ))}
         </motion.div>
       </div>
     </section>

@@ -1,31 +1,7 @@
-import { useRef, useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useGSAP } from '@gsap/react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-gsap.registerPlugin(ScrollTrigger)
-
-const steps = [
-  {
-    id: 'overwhelmed',
-    headline: 'Votre équipe finance travaille dur.',
-    sub: 'Mais les outils ne suivent pas.',
-    tag: '01 / 03',
-  },
-  {
-    id: 'cascade',
-    headline: 'Des fichiers Excel en cascade.',
-    sub: 'Versions multiples. Erreurs cachées. Délais interminables.',
-    tag: '02 / 03',
-  },
-  {
-    id: 'result',
-    headline: 'Le résultat ?',
-    sub: 'Des décisions prises trop tard, sur des données périmées.',
-    tag: '03 / 03',
-  },
-]
+// ─── Visuals ──────────────────────────────────────────────────────────────────
 
 function OverwhelmedVisual() {
   return (
@@ -56,16 +32,15 @@ function OverwhelmedVisual() {
                 className="h-full rounded-full"
                 style={{ backgroundColor: item.color }}
                 initial={{ width: 0 }}
-                animate={{ width: `${item.pct}%` }}
+                whileInView={{ width: `${item.pct}%` }}
+                viewport={{ once: true }}
                 transition={{ duration: 1, ease: 'easeOut', delay: 0.2 }}
               />
             </div>
           </div>
         ))}
       </div>
-      <p className="text-white/30 text-xs text-center pt-2">
-        Charge de travail — Q1 2024
-      </p>
+      <p className="text-white/30 text-xs text-center pt-2">Charge de travail — Q1 2024</p>
     </div>
   )
 }
@@ -85,9 +60,10 @@ function CascadeVisual() {
         <motion.div
           key={file}
           initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
           transition={{ delay: i * 0.08, duration: 0.3 }}
-          className="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5 hover:border-white/10 transition-colors"
+          className="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5"
         >
           <span className="text-green-400 text-sm">📊</span>
           <span className="text-white/50 text-xs font-mono flex-1 truncate">{file}</span>
@@ -99,9 +75,7 @@ function CascadeVisual() {
         </motion.div>
       ))}
       <div className="mt-4 p-3 bg-red-500/5 border border-red-500/20 rounded-xl">
-        <p className="text-red-400/70 text-xs text-center">
-          Quelle version est la bonne ?
-        </p>
+        <p className="text-red-400/70 text-xs text-center">Quelle version est la bonne ?</p>
       </div>
     </div>
   )
@@ -139,143 +113,148 @@ function WarningVisual() {
   )
 }
 
-const visuals = [OverwhelmedVisual, CascadeVisual, WarningVisual]
+// ─── Step data ────────────────────────────────────────────────────────────────
+
+const steps = [
+  {
+    tag: '01 / 03',
+    headline: 'Vos équipes prennent des décisions.',
+    sub: 'Mais sur quelles données ?',
+    extra: null,
+    Visual: OverwhelmedVisual,
+  },
+  {
+    tag: '02 / 03',
+    headline: 'Des fichiers Excel en cascade.',
+    sub: 'Des versions multiples. Des heures perdues à consolider.',
+    extra: [
+      '90% des fichiers Excel contiennent des erreurs',
+      '3 jours pour un budget consolidé',
+      '0 vision temps réel',
+    ],
+    Visual: CascadeVisual,
+  },
+  {
+    tag: '03 / 03',
+    headline: 'Le résultat ?',
+    sub: 'Des décisions trop tardives, sur des données périmées.',
+    extra: null,
+    urgency: 'Votre compétitivité en paie le prix.',
+    Visual: WarningVisual,
+  },
+]
+
+// ─── Main component ───────────────────────────────────────────────────────────
 
 export default function Problem() {
-  const containerRef = useRef<HTMLDivElement>(null)
   const [activeStep, setActiveStep] = useState(0)
 
-  useGSAP(
-    () => {
-      const stepEls = containerRef.current?.querySelectorAll<HTMLElement>('.story-step')
-      if (!stepEls) return
+  useEffect(() => {
+    const stepEls = document.querySelectorAll('.story-step')
+    const observers: IntersectionObserver[] = []
 
-      stepEls.forEach((step, i) => {
-        ScrollTrigger.create({
-          trigger: step,
-          start: 'top center',
-          end: 'bottom center',
-          onEnter: () => setActiveStep(i),
-          onEnterBack: () => setActiveStep(i),
-        })
-      })
-    },
-    { scope: containerRef },
-  )
+    stepEls.forEach((step, i) => {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setActiveStep(i)
+        },
+        { threshold: 0.5 },
+      )
+      observer.observe(step)
+      observers.push(observer)
+    })
 
-  const Visual = visuals[activeStep]
+    return () => observers.forEach((o) => o.disconnect())
+  }, [])
 
   return (
-    <section
-      id="apropos"
-      ref={containerRef}
-      className="relative bg-[#0A0F1E]"
-      style={{ minHeight: '380vh' }}
-    >
-      {/* Sticky pinned panel — visible for the entire scroll through the section */}
-      <div className="sticky top-0 h-screen flex items-center overflow-hidden z-10">
-        {/* Subtle left glow */}
-        <div className="absolute left-[-10%] top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#3495CA]/5 rounded-full blur-[100px] pointer-events-none" />
+    <section id="apropos" className="bg-[#0A0F1E]">
+      {steps.map((step, i) => {
+        const { Visual } = step
+        const isActive = activeStep === i
 
-        <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
-          {/* Left — Changing text */}
-          <div className="relative">
-            {/* Section label */}
-            <div className="flex items-center gap-3 mb-8">
-              <div className="flex gap-1.5">
-                {steps.map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="h-[2px] rounded-full"
-                    animate={{
-                      width: i <= activeStep ? 32 : 16,
-                      backgroundColor: i <= activeStep ? '#3495CA' : 'rgba(255,255,255,0.15)',
-                    }}
-                    transition={{ duration: 0.3 }}
-                  />
-                ))}
-              </div>
-              <span className="text-[#3495CA] text-xs font-semibold tracking-wider">
-                {steps[activeStep].tag}
-              </span>
-            </div>
+        return (
+          <div
+            key={step.tag}
+            className="story-step min-h-screen flex items-center relative"
+          >
+            {/* Subtle left glow per step */}
+            <div className="absolute left-[-10%] top-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#3495CA]/4 rounded-full blur-[100px] pointer-events-none" />
 
-            <AnimatePresence mode="wait">
+            <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center py-24">
+              {/* Left — Text */}
               <motion.div
-                key={activeStep}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -24 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.6, ease: 'easeOut' }}
               >
-                <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-[1.15] tracking-tight">
-                  {steps[activeStep].headline}
-                </h2>
-                <p className="text-xl text-gray-400 leading-relaxed mb-8">
-                  {steps[activeStep].sub}
-                </p>
+                {/* Progress indicator */}
+                <div className="flex items-center gap-3 mb-8">
+                  <div className="flex gap-1.5">
+                    {steps.map((_, j) => (
+                      <motion.div
+                        key={j}
+                        className="h-[2px] rounded-full"
+                        animate={{
+                          width: j <= i ? 32 : 16,
+                          backgroundColor:
+                            j <= i ? '#3495CA' : 'rgba(255,255,255,0.15)',
+                        }}
+                        transition={{ duration: 0.3 }}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-[#3495CA] text-xs font-semibold tracking-wider">
+                    {step.tag}
+                  </span>
+                </div>
 
-                {/* Step 1 stats */}
-                {activeStep === 1 && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                    className="space-y-3"
-                  >
-                    {[
-                      '90% des fichiers Excel contiennent des erreurs',
-                      '3 jours pour consolider un budget',
-                      'Aucune vision en temps réel',
-                    ].map((stat) => (
+                <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-[1.15] tracking-tight">
+                  {step.headline}
+                </h2>
+                <p className="text-xl text-gray-400 leading-relaxed mb-8">{step.sub}</p>
+
+                {/* Bullet stats for step 2 */}
+                {step.extra && (
+                  <div className="space-y-3">
+                    {step.extra.map((stat) => (
                       <div key={stat} className="flex items-start gap-3 text-white/55 text-sm">
                         <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#3495CA] flex-shrink-0" />
                         {stat}
                       </div>
                     ))}
-                  </motion.div>
+                  </div>
                 )}
 
-                {/* Step 2 — urgency note */}
-                {activeStep === 2 && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                    className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-4 py-2 text-red-400 text-sm"
-                  >
+                {/* Urgency badge for step 3 */}
+                {'urgency' in step && step.urgency && (
+                  <div className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-4 py-2 text-red-400 text-sm">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
-                    Votre concurrence, elle, a déjà changé.
-                  </motion.div>
+                    {step.urgency}
+                  </div>
                 )}
               </motion.div>
-            </AnimatePresence>
-          </div>
 
-          {/* Right — Changing visual */}
-          <div className="flex items-center justify-center">
-            <AnimatePresence mode="wait">
+              {/* Right — Visual */}
               <motion.div
-                key={`visual-${activeStep}`}
-                initial={{ opacity: 0, scale: 0.95, y: 16 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 1.03, y: -16 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
-                className="w-full flex justify-center"
+                initial={{ opacity: 0, x: 24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
+                className="flex items-center justify-center"
               >
                 <Visual />
               </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-      </div>
+            </div>
 
-      {/* Invisible scroll trigger zones positioned absolutely across the section height */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div className="story-step" style={{ height: '33.334%' }} />
-        <div className="story-step" style={{ height: '33.333%' }} />
-        <div className="story-step" style={{ height: '33.333%' }} />
-      </div>
+            {/* Bottom divider — except last */}
+            {i < steps.length - 1 && (
+              <div className="absolute bottom-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-white/8 to-transparent" />
+            )}
+          </div>
+        )
+      })}
     </section>
   )
 }

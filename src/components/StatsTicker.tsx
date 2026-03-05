@@ -1,10 +1,10 @@
 const stats = [
-  { icon: '🏢', text: '+50 clients accompagnés' },
-  { icon: '⏱️', text: '250h+ perdues/an sur budgets manuels' },
+  { icon: '🎯', text: 'Indépendant de tout éditeur' },
+  { icon: '📊', text: 'Power BI · Tableau · Adaptive Planning · Excel' },
+  { icon: '🏢', text: 'PME & Grandes entreprises' },
   { icon: '📉', text: '70% des projets BI échouent sans accompagnement' },
-  { icon: '📊', text: '46% du temps finance est automatisable (PwC)' },
-  { icon: '🎯', text: 'Standards internationaux. Ancrage local.' },
-  { icon: '✅', text: 'Audit → Conseil → Implémentation → Formation → Support' },
+  { icon: '🇲🇦', text: 'Expertise locale. Standards internationaux.' },
+  { icon: '⚡', text: "De l'audit jusqu'à l'autonomie de vos équipes" },
 ]
 
 function TickerItem({ icon, text }: { icon: string; text: string }) {

@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    cursor: none;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0a0f1e;
+    color: #ffffff;
+    scroll-behavior: auto;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #0a0f1e;
+    overflow-x: hidden;
+  }
+
+  /* Hide scrollbar but keep scroll */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0f1e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3495ca55;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Ticker scroll animation */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 40s linear infinite;
+  will-change: transform;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle grid overlay for hero */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(52, 149, 202, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 149, 202, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, #3495ca, #58d7e2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow border utility */
+.glow-border {
+  box-shadow: 0 0 20px rgba(52, 149, 202, 0.15);
+}
+
+/* Card top gradient border */
+.card-top-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, #3495ca, #58d7e2);
+  border-radius: 16px 16px 0 0;
+}
